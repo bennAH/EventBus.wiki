@@ -72,4 +72,4 @@ RPC approach allows for cross process events for different programs locally and 
 
 Possible todos / improvements:
 - client.go should not hide Publish method - will allow client to be used as a local event bus like the server can
-- merge client.go and server.go and have one bus end point, i.e. a single network bus that can be subscribed to remotely and can publish events remotely as well
+- remove event bus embedding to clear warning that it's method are not an exported service
