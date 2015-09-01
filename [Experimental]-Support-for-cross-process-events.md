@@ -58,7 +58,7 @@ func main() {
 	bus := NewServerBus(":2010", "/_server_bus_")
 	wg := sync.WaitGroup{}
 	wg.Add(1)
-	go bus.Start() // "/debug/_server_bus_"
+	go bus.Start()
 	time.Sleep(time.Second * 10)
 	fmt.Println("Server publishing ...")
 	bus.Publish("main:calculator", 4, 6)
