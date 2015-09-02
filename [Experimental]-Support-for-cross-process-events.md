@@ -46,30 +46,32 @@ func calculator(a, b int) {
 }
 
 func main() {
-	client := NewClientBus("localhost:2015", "/_client_bus_")
+	client := NewClient("localhost:2015", "/_client_bus_", New())
 	client.Subscribe("main:calculator", calculator, "localhost:2010", "/_server_bus_")
-	client.Start();
+	clientService := NewClientService(client)
+	StartClient(clientService)
 }
 ```
 
 ### Server program
 ```go
 func main() {
-	bus := NewServerBus(":2010", "/_server_bus_")
+	server := NewServer(":2010", "/_server_bus_", New())
+        serverService := NewServerService(server)
+
 	wg := sync.WaitGroup{}
 	wg.Add(1)
-	go bus.Start()
-	time.Sleep(time.Second * 10)
-	fmt.Println("Server publishing ...")
-	bus.Publish("main:calculator", 4, 6)
+	go StartServer(serverService)
+
+	time.Sleep(time.Second * 10) // only for demoing, wait for client to start up another program before publishing
+
+	server.EventBus().Publish("main:calculator", 4, 6)
+
 	wg.Done()
 }
 ```
 
-Also see client_server_test.go
+Also see network_bus_test.go
 
 RPC approach allows for cross process events for different programs locally and across a network
 
-Possible todos / improvements:
-- client.go should not hide Publish method - will allow client to be used as a local event bus like the server can
-- remove event bus embedding to clear warning that it's method are not an exported service
