@@ -63,7 +63,9 @@ func main() {
 	wg.Add(1)
 	go StartServer(serverService)
 
-	time.Sleep(time.Second * 10) // only for demoing, wait for client to start up another program before publishing
+        // only for demoing
+        // wait for client program to start up before publishing
+	time.Sleep(time.Second * 10) 
 
 	server.EventBus().Publish("main:calculator", 4, 6)
 
